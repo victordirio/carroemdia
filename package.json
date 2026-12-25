@@ -1,0 +1,20 @@
+{
+  "name": "carroemdia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma de gestão de oficinas e histórico digital universal de veículos.",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @carroemdia/api --filter @carroemdia/web dev",
+    "dev:api": "pnpm --filter @carroemdia/api dev",
+    "dev:web": "pnpm --filter @carroemdia/web dev",
+    "build": "pnpm --recursive build",
+    "typecheck": "pnpm --recursive typecheck",
+    "db:up": "docker compose -f infrastructure/docker-compose.yml up -d",
+    "db:down": "docker compose -f infrastructure/docker-compose.yml down",
+    "db:logs": "docker compose -f infrastructure/docker-compose.yml logs -f postgres"
+  }
+}
