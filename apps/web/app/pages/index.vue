@@ -14,7 +14,7 @@ import AppHeader from '~/components/AppHeader.vue';
 
     <section class="page">
       <p class="eyebrow">Histórico digital automóvel</p>
-      <h1 class="page-title">O teu carro.<br />Toda a sua história.</h1>
+      <h1 class="page-title">O teu carro.<br>Toda a sua história.</h1>
       <p class="lead">
         Uma plataforma para organizar o trabalho das oficinas e manter o histórico
         de manutenção de cada veículo ao longo do tempo — mesmo quando muda de oficina
