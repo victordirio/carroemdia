@@ -1,6 +1,13 @@
 import tailwindcss from '@tailwindcss/vite';
+import { isOpenApiEnabled } from './server/utils/openapi-policy';
+
+const openApiEnabled = isOpenApiEnabled(
+  process.env.NODE_ENV,
+  process.env.NUXT_OPENAPI_ENABLED,
+);
 
 export default defineNuxtConfig({
+  modules: ['@nuxt/eslint'],
   compatibilityDate: '2025-07-15',
   css: ['~/assets/css/main.css'],
   vite: {
@@ -8,8 +15,31 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      apiBase: 'http://localhost:3001/api/v1',
+      apiBase: '/api/v1',
     },
+  },
+  nitro: {
+    errorHandler: '~~/server/utils/error-handler.ts',
+    experimental: {
+      openAPI: openApiEnabled,
+    },
+    openAPI:
+      openApiEnabled
+        ? {
+            route: '/api/v1/openapi.json',
+            production: false,
+            meta: {
+              title: 'CarroEmDia API',
+              version: '1.0.0',
+            },
+            ui: {
+              scalar: {
+                route: '/api/v1/docs',
+              },
+              swagger: false,
+            },
+          }
+        : undefined,
   },
   app: {
     head: {
