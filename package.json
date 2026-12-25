@@ -13,6 +13,11 @@
     "dev:web": "pnpm --filter @carroemdia/web dev",
     "build": "pnpm --recursive build",
     "typecheck": "pnpm --recursive typecheck",
+    "test": "pnpm --filter @carroemdia/web test",
+    "test:watch": "pnpm --filter @carroemdia/web test:watch",
+    "test:coverage": "pnpm --filter @carroemdia/web test:coverage",
+    "lint": "pnpm --filter @carroemdia/web lint",
+    "lint:fix": "pnpm --filter @carroemdia/web lint:fix",
     "db:up": "docker compose -f infrastructure/docker-compose.yml up -d",
     "db:down": "docker compose -f infrastructure/docker-compose.yml down",
     "db:logs": "docker compose -f infrastructure/docker-compose.yml logs -f postgres"
