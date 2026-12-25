@@ -5,6 +5,7 @@ node_modules/
 # Builds
 .nuxt/
 .output/
+.vercel/
 dist/
 build/
 coverage/
