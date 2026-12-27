@@ -5,6 +5,7 @@ const openApiEnabled = isOpenApiEnabled(
   process.env.NODE_ENV,
   process.env.NUXT_OPENAPI_ENABLED,
 );
+const isProduction = process.env.NODE_ENV === 'production';
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
@@ -20,6 +21,8 @@ export default defineNuxtConfig({
   },
   nitro: {
     errorHandler: '~~/server/utils/error-handler.ts',
+    ignore:
+      isProduction ? ['api/test-errors/**'] : [],
     experimental: {
       openAPI: openApiEnabled,
     },
