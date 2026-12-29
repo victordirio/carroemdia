@@ -15,6 +15,7 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   runtimeConfig: {
+    databaseUrl: '',
     public: {
       apiBase: '/api/v1',
     },

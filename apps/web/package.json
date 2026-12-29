@@ -15,7 +15,9 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
+    "drizzle-orm": "0.45.4",
     "nuxt": "^4.7.1",
+    "pg": "8.23.1",
     "vue": "^3.5.48",
     "zod": "^4.6.7"
   },
@@ -24,8 +26,11 @@
     "@nuxt/test-utils": "^4.5.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
+    "dotenv": "^17.2.3",
+    "drizzle-kit": "0.31.11",
     "eslint": "^10.17.0",
     "happy-dom": "^21.0.4",
     "tailwindcss": "^4.1.17",
