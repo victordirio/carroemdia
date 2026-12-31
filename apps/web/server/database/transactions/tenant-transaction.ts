@@ -21,7 +21,6 @@ export async function withTenantTransaction<T>(
         and user_id = ${userId}::uuid
         and status = 'ACTIVE'
         and revoked_at is null
-      for update
     `);
     if (result.length !== 1) {
       throw new Error('Active workshop membership not found');

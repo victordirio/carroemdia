@@ -15,6 +15,13 @@
       "when": 1766880001000,
       "tag": "0001_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "0002",
+      "when": 1766880002000,
+      "tag": "0002_runtime_minimum_privileges",
+      "breakpoints": true
     }
   ]
 }
