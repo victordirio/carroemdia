@@ -1,11 +1,11 @@
 # ADR-002 — ORM e persistência
 
-**Estado:** proposta técnica; não aprovada pelo responsável do projecto e não implementada  
+**Estado:** aprovado para a fundação de persistência
 **Data:** 2026-12-24
 
 ## Contexto
 
-O repositório contém uma API NestJS actual e PostgreSQL definido para desenvolvimento, mas ainda não possui ORM, schema, migrations nem ligação da API à base de dados. A arquitectura oficial pretende migrar a execução da API para Nitro/Nuxt; nesta proposta, a persistência continuará fora do frontend e será responsabilidade da camada server de Nuxt/Nitro. O domínio exige transacções, constraints relacionais, publicação idempotente, dados de oficina isolados e um histórico global de veículos, incluindo suporte complementar a PostgreSQL Row-Level Security (RLS).
+O repositório contém uma API NestJS actual, mas a arquitectura de execução pretendida utiliza Nuxt/Nitro. A persistência é responsabilidade da camada server de Nuxt/Nitro. Drizzle ORM, Drizzle Kit, migrations SQL revistas, PostgreSQL RLS e contexto transaccional são decisões aprovadas. O domínio exige transacções, constraints relacionais, publicação idempotente, dados de oficina isolados e um histórico global de veículos.
 
 ## Alternativas avaliadas
 
@@ -67,13 +67,12 @@ Uma unidade de trabalho abre uma transacção PostgreSQL, instala o contexto ten
 - PostgreSQL é a autoridade de integridade: foreign keys, constraints, índices únicos e RLS complementam as validações da camada Nitro.
 - SQL específico de PostgreSQL é aceite e revisto; não se promete portabilidade para outra base de dados.
 - Testes de RLS, constraints e concorrência precisam de uma instância PostgreSQL real, não apenas mocks.
-- Nenhum ORM, migration ou tabela foi criado nesta decisão documental.
+- A implementação actual contém schemas mínimos, migrations SQL, roles técnicos e contexto transaccional. O modelo completo v1.2 permanece por implementar por fases.
 
 ## Aprovações em falta
 
-1. Aprovar Drizzle como ORM.
-2. Aprovar o uso de RLS como defesa adicional e o desenho de roles de base de dados.
-3. Aprovar a granularidade e o processo de deploy/rollback de migrations.
-4. Aprovar se haverá papéis customizados por oficina ou só papéis de sistema.
+1. Aprovar se haverá papéis customizados por oficina ou só papéis de sistema.
+2. Aprovar a autoridade funcional de gestão de memberships e permissões administrativas.
+3. Aprovar a semântica de revogação estritamente imediata para transacções já iniciadas.
 
-Até à aprovação, esta ADR é uma recomendação comparativa. Nenhuma dependência, provider, migration ou tabela deve ser criada com base apenas neste estado documental.
+As decisões técnicas de ORM, migrations, RLS e roles estão aprovadas. As decisões comerciais/jurídicas e os papéis funcionais personalizados permanecem pendentes e não são resolvidos por esta ADR.

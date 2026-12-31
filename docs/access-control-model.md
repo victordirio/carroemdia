@@ -76,6 +76,16 @@ Transferência é sequência verificada de eventos e decisões, não update dest
 
 Conhecer UUID, VIN, matrícula, order number ou QR físico não é autorização. RBAC de workshop e grants de veículo são decisões distintas. RLS complementa a aplicação, mas não substitui autenticação, autorização por membership/scope, queries parametrizadas, privilégios mínimos ou logs auditáveis. O detalhe de threat model/pooling está em [multi-tenancy-and-vehicle-history.md](./multi-tenancy-and-vehicle-history.md).
 
+## Fundação actual de identidade e tenant
+
+Na fundação implementada, `carroemdia_runtime` tem apenas SELECT nas tabelas `users`, `workshops` e `workshop_memberships`. Não recebe INSERT, UPDATE ou DELETE nestas tabelas.
+
+`users` é legível apenas para a identidade correspondente a `app.user_id`. `workshops` é legível apenas para a oficina correspondente a `app.tenant_id`. `workshop_memberships` é legível apenas para memberships cujo `user_id` corresponde a `app.user_id`, permitindo validar a membership antes de definir o tenant.
+
+`withTenantTransaction` valida o UUID do utilizador e da oficina, define `app.user_id`, consulta uma membership ACTIVE sem `revoked_at` e sem bloqueio de linha, e só depois define `app.tenant_id`. O tenant recebido é selector; a membership é a prova de autorização.
+
+A validação usa SELECT normal porque `FOR UPDATE` exigiria privilégio UPDATE e uma política UPDATE, introduzindo permissões administrativas que não estão aprovadas. Uma revogação concurrente após a validação inicial não é automaticamente interrompida por esta estratégia. Uma nova transacção não será autorizada se a membership já estiver revogada. A semântica de revogação estritamente imediata para transacções já autorizadas permanece uma decisão técnica/produto pendente.
+
 ## Aprovação necessária
 
 Co-propriedade/verificação, consulta pública via QR, leitura por oficina, scopes/duração/transferência de grants, recuperação e acesso excepcional de suporte estão registados como questões abertas em [product-decisions-pending.md](./decisions/product-decisions-pending.md). Nenhuma regra comercial é considerada aprovada por este documento.

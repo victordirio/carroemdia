@@ -43,6 +43,21 @@ Mockar repositórios, clock e object storage para testar máquina de estados, ap
 9. Negar membership, permission ou grant revogado/expirado; teste distingue grant de workshop e grant individual.
 10. Testar QR path com token revogado, inválido e válido; path público não consegue ler documentos privados nem colunas não allow-listed.
 
+### Fundação mínima actualmente implementada
+
+- Testar SELECT por comando para `users`, `workshops` e `workshop_memberships`.
+- Confirmar que runtime não possui INSERT/UPDATE/DELETE/TRUNCATE nas três tabelas.
+- Confirmar que `users` só é legível com `app.user_id` correspondente.
+- Confirmar que `workshops` só é legível com `app.tenant_id` correspondente.
+- Confirmar que memberships próprias são legíveis com `app.user_id`, sem `app.tenant_id`.
+- Confirmar que membership suspensa/revogada não autoriza nova tenant transaction.
+- Confirmar que a validação inicial da membership usa SELECT normal e não depende de UPDATE/FOR UPDATE.
+- Confirmar que contexto ausente não revela rows.
+- Confirmar commit, rollback e reutilização da pool sem fuga de GUC.
+- Confirmar que runtime não consegue CREATE/ALTER/DROP/TRUNCATE, alterar policies ou SET ROLE para migrator.
+
+Os testes PostgreSQL reais exigem PostgreSQL 17 e credenciais reais de `carroemdia_runtime`. Mocks, SQLite e PGlite não substituem estes testes.
+
 Threat test documenta o limite: com execução arbitrária de SQL no mesmo role de runtime, actor pode tentar redefinir `app.tenant_id` e `app.user_id`; teste/prova deve mostrar que RLS via custom GUC não é isolamento contra esse comprometimento. Ver controlos complementares em [multi-tenancy-and-vehicle-history.md](./multi-tenancy-and-vehicle-history.md).
 
 ## Ownership e vehicle specification

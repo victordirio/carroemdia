@@ -86,6 +86,12 @@ O terceiro argumento `true` torna o setting local à transacção; rollback/comm
 
 **Limite de segurança essencial:** `app.tenant_id`/`app.user_id` são custom settings definidos pelo próprio role de runtime. Se um atacante conseguir execução arbitrária de SQL com esse mesmo role, poderá chamar `set_config` com outro tenant e atravessar a policy RLS. Portanto, contexto configurado pela aplicação **não é protecção contra SQL arbitrário pelo mesmo role**; RLS detecta sobretudo query sem filtro, erro de repositório e algumas classes de bug, não comprometimento do runtime DB principal.
 
+### Fundação actual: membership antes do tenant
+
+O fluxo actual de tenant abre uma transacção, define `app.user_id` localmente, lê a membership correspondente ao utilizador e ao workshop seleccionado, confirma `status = 'ACTIVE'` e `revoked_at IS NULL`, e só então define `app.tenant_id`. A leitura da membership usa SELECT normal, sem `FOR UPDATE`.
+
+Esta escolha evita exigir UPDATE ao runtime apenas para executar `FOR UPDATE`. A revogação concorrente após a validação não cancela automaticamente uma transacção já autorizada; uma nova transacção vê a membership revogada e falha. Revogação estritamente imediata para operações já iniciadas exigiria um mecanismo adicional aprovado, como revalidação/lock ou função privilegiada cuidadosamente analisada.
+
 Medidas complementares:
 
 - SQL parametrizado e proibição de concatenar input em SQL; validar allow-list para identificadores/ordenadores que não aceitam bind parameters.
