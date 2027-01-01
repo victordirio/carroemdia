@@ -22,7 +22,7 @@ export async function withTenantTransaction<T>(
         and status = 'ACTIVE'
         and revoked_at is null
     `);
-    if (result.length !== 1) {
+    if (result.rows.length !== 1) {
       throw new Error('Active workshop membership not found');
     }
     await tx.execute(sql`select set_config('app.tenant_id', ${tenantId}, true)`);
