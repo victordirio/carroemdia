@@ -1,0 +1,40 @@
+Prompt 10.4 real validation
+
+PostgreSQL: 17.12
+Endpoint: 127.0.0.1:55432
+Node: 24.15.0 isolated
+pnpm: 12.30.1
+
+Migrations test: 0000,0001,0002 applied
+Migration history test: 3 entries
+Migrate rerun test: success/no new entries
+Dev migrations: applied
+
+Roles:
+runtime LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT
+migrator LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION NOINHERIT
+
+RLS:
+users relrowsecurity=true relforcerowsecurity=true
+workshops relrowsecurity=true relforcerowsecurity=true
+workshop_memberships relrowsecurity=true relforcerowsecurity=true
+
+Policies:
+users_self_select
+workshops_tenant_select
+memberships_own_user_select
+
+Tests:
+identity A allowed; B denied
+membership A allowed; B denied
+tenant A allowed; tenant B direct denied
+cross-tenant insert denied
+SUSPENDED/REVOKED helper denied
+runtime DDL denied
+runtime TRUNCATE denied
+runtime SET ROLE migrator denied
+runtime CREATE POLICY denied
+commit marker persisted
+rollback marker absent
+sequential pool reuse context correct
+20 concurrent transactions context correct
