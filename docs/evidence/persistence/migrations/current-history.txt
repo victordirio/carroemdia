@@ -1,0 +1,9 @@
+drizzle.__drizzle_migrations: absent
+public.users: absent
+public.workshops: absent
+public.workshop_memberships: absent
+0000_foundation.sql: present
+0001_rls.sql: present
+0002_runtime_minimum_privileges.sql: present
+_journal.json: entries 0000/0001/0002
+No migration applied in carroemdia_dev or carroemdia_test

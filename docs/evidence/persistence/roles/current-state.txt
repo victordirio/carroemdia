@@ -1,0 +1,6 @@
+Roles checked on PostgreSQL 17.12:
+- carroemdia_runtime: absent
+- carroemdia_migrator: absent
+
+No effective role properties or privileges could be verified.
+No runtime/migrator credential was created by this audit.

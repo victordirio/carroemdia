@@ -1,0 +1,10 @@
+PostgreSQL 17.12
+server_version_num=170012
+timezone=UTC
+listen_addresses=127.0.0.1
+port=55432
+carroemdia_dev exists
+carroemdia_test exists
+pg_isready: accepting connections
+No public tables in carroemdia_dev
+No public tables in carroemdia_test

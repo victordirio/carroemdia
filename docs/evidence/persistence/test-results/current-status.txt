@@ -1,0 +1,6 @@
+PostgreSQL real server: operational
+PostgreSQL real RLS tests: not executed
+Role tests: not executed
+Cross-tenant tests: not executed
+Rollback/pooling tests: not executed
+Prompt 10.4 report/script: absent

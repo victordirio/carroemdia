@@ -1,0 +1,13 @@
+PostgreSQL 17.12 real
+server_version: 17.12
+server_version_num: 170012
+timezone: UTC
+endpoint: 127.0.0.1:55432
+service: carroemdia-postgresql-17-dev
+status: Running
+databases:
+- carroemdia_dev
+- carroemdia_test
+carroemdia_dev public tables: 0
+carroemdia_test public tables: 0
+drizzle.__drizzle_migrations: absent

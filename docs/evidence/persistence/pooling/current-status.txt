@@ -1,0 +1,3 @@
+Pool implementation: globalThis singleton, max 5.
+No real PostgreSQL pool reuse test executed.
+No real rollback/context leakage test executed.

@@ -1,0 +1,4 @@
+carroemdia_runtime: absent
+carroemdia_migrator: absent
+No effective role privileges can be verified
+Bootstrap SQL exists but was not executed

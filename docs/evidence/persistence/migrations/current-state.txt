@@ -1,0 +1,14 @@
+Migration files:
+- 0000_foundation.sql
+- 0001_rls.sql
+- 0002_runtime_minimum_privileges.sql
+
+Drizzle journal entries:
+- 0000_foundation
+- 0001_rls
+- 0002_runtime_minimum_privileges
+
+Database evidence:
+- drizzle.__drizzle_migrations: absent
+- public tables: 0
+- no migration applied

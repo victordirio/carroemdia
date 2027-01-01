@@ -1,0 +1,4 @@
+withUserTransaction: validates UUID, opens Drizzle transaction, set_config app.user_id local true.
+withTenantTransaction: validates UUIDs, opens Drizzle transaction, set_config app.user_id, SELECT membership ACTIVE/revoked_at NULL, set_config app.tenant_id after validation.
+No FOR UPDATE.
+No real commit/rollback/pool test executed.

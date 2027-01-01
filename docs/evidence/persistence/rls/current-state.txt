@@ -1,0 +1,10 @@
+Tables checked on carroemdia_dev:
+- users: absent
+- workshops: absent
+- workshop_memberships: absent
+
+RLS policies checked:
+- none
+
+No RLS policy or table flag could be verified.
+No isolation test was executed.

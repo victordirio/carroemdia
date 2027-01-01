@@ -1,0 +1,7 @@
+RLS policies: absent
+users RLS: absent
+workshops RLS: absent
+workshop_memberships RLS: absent
+Migration 0001 prepared
+Migration 0002 prepared
+No real RLS test executed
