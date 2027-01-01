@@ -58,6 +58,12 @@ Mockar repositórios, clock e object storage para testar máquina de estados, ap
 
 Os testes PostgreSQL reais exigem PostgreSQL 17 e credenciais reais de `carroemdia_runtime`. Mocks, SQLite e PGlite não substituem estes testes.
 
+## Estado actual da validação
+
+O Prompt 10.4 não foi executado. PostgreSQL 17.12 está disponível, mas `carroemdia_dev` e `carroemdia_test` estão vazias, os roles runtime/migrator não existem e nenhuma migration foi aplicada.
+
+Consequentemente, os testes reais de RLS, roles, isolamento cross-tenant, rollback e pool reuse permanecem bloqueados. A validação estática/unitária não prova estas propriedades.
+
 Threat test documenta o limite: com execução arbitrária de SQL no mesmo role de runtime, actor pode tentar redefinir `app.tenant_id` e `app.user_id`; teste/prova deve mostrar que RLS via custom GUC não é isolamento contra esse comprometimento. Ver controlos complementares em [multi-tenancy-and-vehicle-history.md](./multi-tenancy-and-vehicle-history.md).
 
 ## Ownership e vehicle specification
