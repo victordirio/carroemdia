@@ -64,6 +64,23 @@ O Prompt 10.4 não foi executado. PostgreSQL 17.12 está disponível, mas `carro
 
 Consequentemente, os testes reais de RLS, roles, isolamento cross-tenant, rollback e pool reuse permanecem bloqueados. A validação estática/unitária não prova estas propriedades.
 
+## Evidência real Prompt 10.4
+
+PostgreSQL 17.12 real foi validado em 127.0.0.1:55432:
+
+- Migrations 0000/0001/0002 aplicadas em carroemdia_test.
+- Migrations aplicadas em carroemdia_dev.
+- Runtime/migrator criados e separados.
+- RLS flags true/FORCE true.
+- Policies finais verificadas.
+- Identity/membership cross-user denied.
+- Tenant A/B isolation verified.
+- SUSPENDED/REVOKED denied.
+- Runtime DDL/TRUNCATE/SET ROLE/policy denied.
+- Commit/rollback verified.
+- Sequential pool reuse verified.
+- 20 concurrent transactions verified without context leakage.
+
 Threat test documenta o limite: com execução arbitrária de SQL no mesmo role de runtime, actor pode tentar redefinir `app.tenant_id` e `app.user_id`; teste/prova deve mostrar que RLS via custom GUC não é isolamento contra esse comprometimento. Ver controlos complementares em [multi-tenancy-and-vehicle-history.md](./multi-tenancy-and-vehicle-history.md).
 
 ## Ownership e vehicle specification
